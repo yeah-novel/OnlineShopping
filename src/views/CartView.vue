@@ -1,18 +1,55 @@
 <script setup>
+import { ref } from 'vue'
 import { useRouter } from 'vue-router'
 import { useCartStore } from '../stores/cart'
+import { useUserStore } from '../stores/user'
+import { useOrderStore } from '../stores/order'
 
 const router = useRouter()
 const cartStore = useCartStore()
+const userStore = useUserStore()
+const orderStore = useOrderStore()
+
+const address = ref('')
+const showCheckout = ref(false)
 
 function goToProduct(id) {
   router.push(`/product/${id}`)
 }
 
-function checkout() {
+async function checkout() {
   if (cartStore.totalCount === 0) return
-  alert('🎉 订单提交成功！感谢您的购买！')
-  cartStore.clearCart()
+
+  // 检查是否登录
+  if (!userStore.isLoggedIn) {
+    alert('请先登录后再结算')
+    router.push({ name: 'login', query: { redirect: '/cart' } })
+    return
+  }
+
+  // 检查地址
+  if (!address.value.trim()) {
+    alert('请填写收货地址')
+    return
+  }
+
+  // 创建订单
+  const result = await orderStore.createOrder(
+    userStore.user.id,
+    cartStore.items,
+    cartStore.totalPrice,
+    address.value,
+  )
+
+  if (result.success) {
+    alert(`🎉 订单创建成功！\n订单号：${result.order.id}\n感谢您的购买！`)
+    cartStore.clearCart()
+    showCheckout.value = false
+    address.value = ''
+    router.push('/profile')
+  } else {
+    alert('订单创建失败：' + result.message)
+  }
 }
 </script>
 

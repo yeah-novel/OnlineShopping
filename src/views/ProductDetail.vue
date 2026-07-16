@@ -1,8 +1,9 @@
 <script setup>
-import { ref, computed } from 'vue'
+import { ref, computed, watch, onMounted } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { useProductStore } from '../stores/products'
 import { useCartStore } from '../stores/cart'
+import { reviewApi } from '../services/api'
 
 const route = useRoute()
 const router = useRouter()
@@ -16,6 +17,34 @@ const activeTab = ref('description')
 const selectedColor = ref(0)
 const selectedSize = ref(1)
 const quantity = ref(1)
+const reviews = ref([])
+
+// 加载评价数据
+async function loadReviews(productId) {
+  reviews.value = await reviewApi.getByProductId(productId)
+}
+
+// 当商品 ID 变化时重新加载评价
+watch(
+  () => route.params.id,
+  (newId) => {
+    if (newId) {
+      loadReviews(newId)
+      selectedColor.value = 0
+      selectedSize.value = 1
+      quantity.value = 1
+      activeTab.value = 'description'
+    }
+  },
+)
+
+onMounted(() => {
+  productStore.loadProducts().then(() => {
+    if (route.params.id) {
+      loadReviews(route.params.id)
+    }
+  })
+})
 
 const relatedProducts = computed(() => {
   if (!product.value) return []
@@ -34,6 +63,49 @@ const thumbnails = computed(() => {
     `https://picsum.photos/seed/${seed}-4/600/800`,
   ]
 })
+
+// 使用商品数据中的规格
+const specs = computed(() => {
+  return (
+    product.value?.specs || [
+      { label: '面料', value: '100% 精梳棉' },
+      { label: '版型', value: '标准剪裁' },
+      { label: '季节', value: '四季通用' },
+      { label: '风格', value: '休闲 / 通勤' },
+      { label: '产地', value: '中国 广州' },
+      { label: '保养', value: '30°C 以下机洗' },
+    ]
+  )
+})
+
+// 使用商品数据中的颜色
+const colors = computed(() => product.value?.colors || ['黑色', '白色', '棕色', '绿色'])
+const colorHexMap = {
+  黑色: '#000',
+  白色: '#fff',
+  棕色: '#8b4513',
+  绿色: '#2e8b57',
+  蓝色: '#1e90ff',
+  灰色: '#808080',
+  深蓝: '#00008b',
+  浅蓝: '#87ceeb',
+  驼色: '#c19a6b',
+  深灰: '#404040',
+  米白: '#f5f5dc',
+  军绿: '#556b2f',
+  藏青: '#003153',
+  红格纹: '#c0392b',
+  蓝格纹: '#2980b9',
+  绿格纹: '#27ae60',
+  米色: '#d2b48c',
+  浅粉: '#ffb6c1',
+  经典印花: '#e74c3c',
+  蓝白条纹: '#3498db',
+  复古碎花: '#e67e22',
+}
+
+// 使用商品数据中的尺寸
+const sizes = computed(() => product.value?.sizes || ['S', 'M', 'L', 'XL'])
 
 const mainImage = ref('')
 
@@ -62,21 +134,6 @@ function stars(rating) {
   if (rating % 1 >= 0.5) s += '⭐'
   return s
 }
-
-const specs = [
-  { label: '面料', value: '100% 精梳棉' },
-  { label: '版型', value: '标准剪裁' },
-  { label: '季节', value: '四季通用' },
-  { label: '风格', value: '休闲 / 通勤' },
-  { label: '产地', value: '中国 广州' },
-  { label: '保养', value: '30°C 以下机洗' },
-]
-
-const reviews = [
-  { name: '张***华', rating: 5, text: '质量很好，面料柔软舒适，推荐购买！', date: '2026-06-28' },
-  { name: '李***雪', rating: 4, text: '款式好看，大小合适，物流很快。', date: '2026-06-20' },
-  { name: '王***飞', rating: 5, text: '第二次回购了，品质一如既往的好。', date: '2026-06-15' },
-]
 </script>
 
 <template>
@@ -134,12 +191,12 @@ const reviews = [
             <span class="selector-label">颜色</span>
             <div class="selector-options">
               <span
-                v-for="(c, i) in ['黑色', '白色', '棕色', '绿色']"
+                v-for="(c, i) in colors"
                 :key="i"
                 :class="['color-swatch', { active: selectedColor === i }]"
                 @click="selectedColor = i"
               >
-                <span class="swatch-dot" :style="{ background: ['#000', '#fff', '#8b4513', '#2e8b57'][i] }"></span>
+                <span class="swatch-dot" :style="{ background: colorHexMap[c] || '#ccc' }"></span>
                 {{ c }}
               </span>
             </div>
@@ -150,11 +207,12 @@ const reviews = [
             <span class="selector-label">尺寸</span>
             <div class="selector-options">
               <span
-                v-for="(s, i) in ['S', 'M', 'L', 'XL']"
+                v-for="(s, i) in sizes"
                 :key="i"
                 :class="['size-pill', { active: selectedSize === i }]"
                 @click="selectedSize = i"
-              >{{ s }}</span>
+                >{{ s }}</span
+              >
             </div>
           </div>
 
@@ -167,16 +225,12 @@ const reviews = [
             </div>
 
             <div class="detail-actions">
-              <button
-                v-if="!added"
-                class="btn btn-primary btn-cart"
-                @click="addToCart"
-              >加入购物车</button>
-              <button
-                v-else
-                class="btn btn-cart in-cart"
-                @click="goToCart"
-              >✓ 已添加 — 去结算</button>
+              <button v-if="!added" class="btn btn-primary btn-cart" @click="addToCart">
+                加入购物车
+              </button>
+              <button v-else class="btn btn-cart in-cart" @click="goToCart">
+                ✓ 已添加 — 去结算
+              </button>
             </div>
           </div>
         </div>
@@ -194,7 +248,9 @@ const reviews = [
             :key="tab.key"
             :class="['tab-btn', { active: activeTab === tab.key }]"
             @click="activeTab = tab.key"
-          >{{ tab.label }}</button>
+          >
+            {{ tab.label }}
+          </button>
         </div>
 
         <div class="tabs-content">
@@ -211,8 +267,12 @@ const reviews = [
 
           <!-- Tab: Reviews -->
           <div v-if="activeTab === 'reviews'" class="tab-panel">
-            <div v-for="(r, i) in reviews" :key="i" class="review-item">
+            <div v-if="reviews.length === 0" class="empty-reviews">
+              <p>暂无评价</p>
+            </div>
+            <div v-else v-for="(r, i) in reviews" :key="i" class="review-item">
               <div class="review-head">
+                <img v-if="r.avatar" :src="r.avatar" :alt="r.name" class="review-avatar" />
                 <strong>{{ r.name }}</strong>
                 <span class="review-stars">{{ stars(r.rating) }}</span>
                 <span class="review-date">{{ r.date }}</span>
@@ -290,10 +350,20 @@ const reviews = [
   font-size: 13px;
   color: #999;
 }
-.breadcrumb span { cursor: pointer; }
-.breadcrumb span:hover { color: #000; }
-.breadcrumb .sep { margin: 0 8px; cursor: default; }
-.breadcrumb .current { color: #333; cursor: default; }
+.breadcrumb span {
+  cursor: pointer;
+}
+.breadcrumb span:hover {
+  color: #000;
+}
+.breadcrumb .sep {
+  margin: 0 8px;
+  cursor: default;
+}
+.breadcrumb .current {
+  color: #333;
+  cursor: default;
+}
 
 /* ===== Top Layout ===== */
 .detail-top {
@@ -348,9 +418,21 @@ const reviews = [
   gap: 10px;
   margin-bottom: 16px;
 }
-.stars { color: #ffc633; font-size: 16px; letter-spacing: 1px; }
-.rating-num { font-size: 13px; color: #666; font-weight: 500; }
-.rating-sold { font-size: 12px; color: #999; margin-left: auto; }
+.stars {
+  color: #ffc633;
+  font-size: 16px;
+  letter-spacing: 1px;
+}
+.rating-num {
+  font-size: 13px;
+  color: #666;
+  font-weight: 500;
+}
+.rating-sold {
+  font-size: 12px;
+  color: #999;
+  margin-left: auto;
+}
 
 .detail-price {
   display: flex;
@@ -361,8 +443,15 @@ const reviews = [
   background: #f5f5f5;
   border-radius: 12px;
 }
-.current-price { font-size: 32px; font-weight: 800; }
-.original-price { font-size: 16px; color: #999; text-decoration: line-through; }
+.current-price {
+  font-size: 32px;
+  font-weight: 800;
+}
+.original-price {
+  font-size: 16px;
+  color: #999;
+  text-decoration: line-through;
+}
 .discount-tag {
   display: inline-block;
   background: #ffebeb;
@@ -416,7 +505,7 @@ const reviews = [
   height: 14px;
   border-radius: 50%;
   display: inline-block;
-  border: 1px solid rgba(0,0,0,0.1);
+  border: 1px solid rgba(0, 0, 0, 0.1);
 }
 .size-pill {
   display: inline-flex;
@@ -465,14 +554,18 @@ const reviews = [
   color: #000;
   transition: background 0.2s;
 }
-.qty-control button:hover { background: #e0e0e0; }
+.qty-control button:hover {
+  background: #e0e0e0;
+}
 .qty-control span {
   width: 40px;
   text-align: center;
   font-size: 15px;
   font-weight: 600;
 }
-.detail-actions { flex: 1; }
+.detail-actions {
+  flex: 1;
+}
 .btn-cart {
   width: 100%;
   padding: 14px;
@@ -551,28 +644,57 @@ const reviews = [
   padding: 20px 0;
   border-bottom: 1px solid #f0f0f0;
 }
-.review-item:last-child { border-bottom: none; }
+.review-item:last-child {
+  border-bottom: none;
+}
 .review-head {
   display: flex;
   align-items: center;
   gap: 10px;
   margin-bottom: 8px;
 }
-.review-head strong { font-size: 14px; }
-.review-stars { color: #ffc633; font-size: 13px; }
-.review-date { font-size: 12px; color: #999; margin-left: auto; }
-.review-item p { font-size: 13px; color: #666; line-height: 1.6; }
+.review-head strong {
+  font-size: 14px;
+}
+.review-stars {
+  color: #ffc633;
+  font-size: 13px;
+}
+.review-date {
+  font-size: 12px;
+  color: #999;
+  margin-left: auto;
+}
+.review-item p {
+  font-size: 13px;
+  color: #666;
+  line-height: 1.6;
+}
 
 /* Shipping Tab */
-.shipping-info { display: flex; flex-direction: column; gap: 20px; }
+.shipping-info {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
 .ship-row {
   display: flex;
   align-items: flex-start;
   gap: 14px;
 }
-.ship-icon { font-size: 24px; flex-shrink: 0; }
-.ship-row strong { font-size: 14px; display: block; margin-bottom: 2px; }
-.ship-row p { font-size: 13px; color: #666; }
+.ship-icon {
+  font-size: 24px;
+  flex-shrink: 0;
+}
+.ship-row strong {
+  font-size: 14px;
+  display: block;
+  margin-bottom: 2px;
+}
+.ship-row p {
+  font-size: 13px;
+  color: #666;
+}
 
 /* ===== Related ===== */
 .related-section {
@@ -625,9 +747,18 @@ const reviews = [
     grid-template-columns: 1fr;
     gap: 28px;
   }
-  .detail-name { font-size: 22px; }
-  .current-price { font-size: 26px; }
-  .tabs-header { overflow-x: auto; }
-  .tab-btn { padding: 12px 20px; white-space: nowrap; }
+  .detail-name {
+    font-size: 22px;
+  }
+  .current-price {
+    font-size: 26px;
+  }
+  .tabs-header {
+    overflow-x: auto;
+  }
+  .tab-btn {
+    padding: 12px 20px;
+    white-space: nowrap;
+  }
 }
 </style>

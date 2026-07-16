@@ -1,10 +1,15 @@
 <script setup>
-import { computed } from 'vue'
+import { computed, onMounted } from 'vue'
 import { useRouter } from 'vue-router'
 import { useProductStore } from '../stores/products'
 
 const router = useRouter()
 const productStore = useProductStore()
+
+// 确保数据已加载
+onMounted(() => {
+  productStore.loadProducts()
+})
 
 const hotProducts = computed(() => {
   return [...productStore.products].sort((a, b) => b.sales - a.sales).slice(0, 4)
@@ -236,7 +241,7 @@ function stars(rating) {
 <style scoped>
 /* ===== Hero ===== */
 .hero {
-  background: #f2f0f1;
+  background: var(--bauhaus-light-gray);
   padding: 0;
   overflow: hidden;
 }
@@ -259,11 +264,12 @@ function stars(rating) {
   line-height: 1.1;
   letter-spacing: -1.5px;
   margin-bottom: 24px;
+  color: var(--primary-color);
 }
 
 .hero-desc {
   font-size: 16px;
-  color: #666;
+  color: var(--bauhaus-gray);
   line-height: 1.6;
   margin-bottom: 32px;
   max-width: 480px;

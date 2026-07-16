@@ -1,46 +1,85 @@
 import { ref, computed } from 'vue'
 import { defineStore } from 'pinia'
+import { userApi } from '../services/api'
 
 export const useUserStore = defineStore('user', () => {
   const user = ref(null)
+  const loading = ref(false)
 
   const isLoggedIn = computed(() => user.value !== null)
 
-  function login(email, password) {
-    // 模拟登录 - 实际项目应调用后端 API
-    user.value = {
-      id: 1,
-      name: '张三',
-      email: email,
-      phone: '138****8888',
-      avatar: `https://api.dicebear.com/7.x/avataaars/svg?seed=${email}`,
-      createdAt: '2026-01-15',
+  // 从 localStorage 恢复用户状态
+  function loadUser() {
+    const savedUser = localStorage.getItem('user')
+    if (savedUser) {
+      try {
+        user.value = JSON.parse(savedUser)
+      } catch (e) {
+        localStorage.removeItem('user')
+      }
     }
-    return true
   }
 
-  function register(name, email, password) {
-    // 模拟注册
-    user.value = {
-      id: Date.now(),
-      name: name,
-      email: email,
-      phone: '',
-      avatar: `https://api.dicebear.com/7.x/avataaars/svg?seed=${email}`,
-      createdAt: new Date().toISOString().slice(0, 10),
+  // 保存用户到 localStorage
+  function saveUser() {
+    if (user.value) {
+      localStorage.setItem('user', JSON.stringify(user.value))
+    } else {
+      localStorage.removeItem('user')
     }
-    return true
+  }
+
+  async function login(email, password) {
+    loading.value = true
+    try {
+      const userData = await userApi.login(email, password)
+      user.value = userData
+      saveUser()
+      return { success: true }
+    } catch (error) {
+      return { success: false, message: error.message }
+    } finally {
+      loading.value = false
+    }
+  }
+
+  async function register(name, email, password) {
+    loading.value = true
+    try {
+      const userData = await userApi.register(name, email, password)
+      user.value = userData
+      saveUser()
+      return { success: true }
+    } catch (error) {
+      return { success: false, message: error.message }
+    } finally {
+      loading.value = false
+    }
   }
 
   function logout() {
     user.value = null
+    saveUser()
   }
 
-  function updateProfile(data) {
-    if (user.value) {
-      user.value = { ...user.value, ...data }
+  async function updateProfile(data) {
+    if (!user.value) return
+
+    loading.value = true
+    try {
+      const updatedUser = await userApi.updateProfile(user.value.id, data)
+      user.value = updatedUser
+      saveUser()
+      return { success: true }
+    } catch (error) {
+      return { success: false, message: error.message }
+    } finally {
+      loading.value = false
     }
   }
 
-  return { user, isLoggedIn, login, register, logout, updateProfile }
+  // 初始化时加载用户
+  loadUser()
+
+  return { user, loading, isLoggedIn, login, register, logout, updateProfile, loadUser }
 })

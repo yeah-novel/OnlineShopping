@@ -1,0 +1,202 @@
+{
+  "1": [
+    {
+      "id": 1,
+      "name": "张***华",
+      "rating": 5,
+      "text": "质量很好，面料柔软舒适，牛仔质感很棒，推荐购买！",
+      "date": "2026-06-28",
+      "avatar": "https://api.dicebear.com/7.x/initials/svg?seed=ZH"
+    },
+    {
+      "id": 2,
+      "name": "李***雪",
+      "rating": 4,
+      "text": "款式好看，大小合适，物流很快。就是颜色和图片略有差异。",
+      "date": "2026-06-20",
+      "avatar": "https://api.dicebear.com/7.x/initials/svg?seed=LX"
+    },
+    {
+      "id": 3,
+      "name": "王***飞",
+      "rating": 5,
+      "text": "第二次回购了，品质一如既往的好。做旧效果很自然。",
+      "date": "2026-06-15",
+      "avatar": "https://api.dicebear.com/7.x/initials/svg?seed=WF"
+    }
+  ],
+  "2": [
+    {
+      "id": 4,
+      "name": "陈***明",
+      "rating": 5,
+      "text": "运动裤非常舒服，面料柔软，穿着跑步也很自在。",
+      "date": "2026-07-01",
+      "avatar": "https://api.dicebear.com/7.x/initials/svg?seed=CM"
+    },
+    {
+      "id": 5,
+      "name": "赵***丽",
+      "rating": 4,
+      "text": "版型不错，抽绳设计很方便，就是裤腿有点长。",
+      "date": "2026-06-25",
+      "avatar": "https://api.dicebear.com/7.x/initials/svg?seed=ZL"
+    }
+  ],
+  "3": [
+    {
+      "id": 6,
+      "name": "刘***强",
+      "rating": 5,
+      "text": "基础款T恤质量超好，已经买了5件不同颜色的！",
+      "date": "2026-07-05",
+      "avatar": "https://api.dicebear.com/7.x/initials/svg?seed=LQ"
+    },
+    {
+      "id": 7,
+      "name": "孙***婷",
+      "rating": 5,
+      "text": "面料透气舒适，夏天穿很凉快，洗了也不变形。",
+      "date": "2026-06-30",
+      "avatar": "https://api.dicebear.com/7.x/initials/svg?seed=ST"
+    },
+    {
+      "id": 8,
+      "name": "周***伟",
+      "rating": 4,
+      "text": "性价比很高，日常穿搭首选。建议买大一号更舒服。",
+      "date": "2026-06-18",
+      "avatar": "https://api.dicebear.com/7.x/initials/svg?seed=ZW"
+    }
+  ],
+  "4": [
+    {
+      "id": 9,
+      "name": "吴***芳",
+      "rating": 5,
+      "text": "大衣质感非常好，穿上很有气质，同事都问在哪买的。",
+      "date": "2026-06-22",
+      "avatar": "https://api.dicebear.com/7.x/initials/svg?seed=WF"
+    },
+    {
+      "id": 10,
+      "name": "郑***龙",
+      "rating": 5,
+      "text": "羊毛含量高，保暖性很好，版型也很挺括。",
+      "date": "2026-06-10",
+      "avatar": "https://api.dicebear.com/7.x/initials/svg?seed=ZL"
+    }
+  ],
+  "5": [
+    {
+      "id": 11,
+      "name": "黄***梅",
+      "rating": 5,
+      "text": "高腰设计显腿长，弹力面料穿着很舒服。",
+      "date": "2026-07-02",
+      "avatar": "https://api.dicebear.com/7.x/initials/svg?seed=HM"
+    },
+    {
+      "id": 12,
+      "name": "杨***杰",
+      "rating": 4,
+      "text": "牛仔裤质量不错，就是腰围偏小，建议买大一号。",
+      "date": "2026-06-28",
+      "avatar": "https://api.dicebear.com/7.x/initials/svg?seed=YJ"
+    }
+  ],
+  "6": [
+    {
+      "id": 13,
+      "name": "马***云",
+      "rating": 4,
+      "text": "包包容量很大，日常出门完全够用，帆布质感不错。",
+      "date": "2026-06-20",
+      "avatar": "https://api.dicebear.com/7.x/initials/svg?seed=MY"
+    }
+  ],
+  "7": [
+    {
+      "id": 14,
+      "name": "林***峰",
+      "rating": 5,
+      "text": "夹克很轻便，防风效果好，晨跑穿着刚刚好。",
+      "date": "2026-07-03",
+      "avatar": "https://api.dicebear.com/7.x/initials/svg?seed=LF"
+    },
+    {
+      "id": 15,
+      "name": "何***静",
+      "rating": 4,
+      "text": "颜色好看，收纳方便，就是拉链有点涩。",
+      "date": "2026-06-15",
+      "avatar": "https://api.dicebear.com/7.x/initials/svg?seed=HJ"
+    }
+  ],
+  "8": [
+    {
+      "id": 16,
+      "name": "徐***文",
+      "rating": 4,
+      "text": "格纹很复古，面料柔软，单穿叠穿都好看。",
+      "date": "2026-06-25",
+      "avatar": "https://api.dicebear.com/7.x/initials/svg?seed=XW"
+    }
+  ],
+  "9": [
+    {
+      "id": 17,
+      "name": "罗***华",
+      "rating": 5,
+      "text": "皮鞋质感非常好，穿着很舒适，走路不累脚。",
+      "date": "2026-07-06",
+      "avatar": "https://api.dicebear.com/7.x/initials/svg?seed=LH"
+    },
+    {
+      "id": 18,
+      "name": "谢***丽",
+      "rating": 5,
+      "text": "鞋子很百搭，皮质柔软，记忆鞋垫踩着很舒服。",
+      "date": "2026-06-28",
+      "avatar": "https://api.dicebear.com/7.x/initials/svg?seed=XL"
+    }
+  ],
+  "10": [
+    {
+      "id": 19,
+      "name": "韩***冰",
+      "rating": 4,
+      "text": "防晒效果不错，夏天穿着凉凉的，就是有点透。",
+      "date": "2026-07-01",
+      "avatar": "https://api.dicebear.com/7.x/initials/svg?seed=HB"
+    }
+  ],
+  "11": [
+    {
+      "id": 20,
+      "name": "唐***雅",
+      "rating": 5,
+      "text": "真丝质感非常好，印花精美，送人自用都很合适。",
+      "date": "2026-06-18",
+      "avatar": "https://api.dicebear.com/7.x/initials/svg?seed=TY"
+    }
+  ],
+  "12": [
+    {
+      "id": 21,
+      "name": "冯***刚",
+      "rating": 5,
+      "text": "马丁靴太帅了！皮质厚实，侧拉链穿脱很方便。",
+      "date": "2026-07-08",
+      "avatar": "https://api.dicebear.com/7.x/initials/svg?seed=FG"
+    },
+    {
+      "id": 22,
+      "name": "曹***琳",
+      "rating": 5,
+      "text": "鞋底很厚，增高效果明显，走路也很稳。",
+      "date": "2026-06-30",
+      "avatar": "https://api.dicebear.com/7.x/initials/svg?seed=CL"
+    }
+  ]
+}

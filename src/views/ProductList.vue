@@ -1,10 +1,14 @@
 <script setup>
-import { computed } from 'vue'
+import { computed, onMounted } from 'vue'
 import { useRouter } from 'vue-router'
 import { useProductStore } from '../stores/products'
 
 const router = useRouter()
 const productStore = useProductStore()
+
+onMounted(() => {
+  productStore.loadProducts()
+})
 
 const filteredProducts = computed(() => productStore.getFilteredProducts())
 

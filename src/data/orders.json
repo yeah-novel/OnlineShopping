@@ -1,0 +1,91 @@
+[
+  {
+    "id": "ORD-20260701-001",
+    "userId": 1,
+    "date": "2026-07-01",
+    "status": "已收货",
+    "items": [
+      {
+        "productId": 1,
+        "name": "经典修身牛仔夹克",
+        "price": 599,
+        "quantity": 1,
+        "image": "https://picsum.photos/seed/jacket/600/800"
+      },
+      {
+        "productId": 3,
+        "name": "纯棉圆领短袖 T 恤",
+        "price": 129,
+        "quantity": 1,
+        "image": "https://picsum.photos/seed/tshirt/600/800"
+      }
+    ],
+    "total": 728,
+    "address": "北京市朝阳区建国路88号"
+  },
+  {
+    "id": "ORD-20260615-002",
+    "userId": 1,
+    "date": "2026-06-15",
+    "status": "已收货",
+    "items": [
+      {
+        "productId": 4,
+        "name": "羊毛混纺长款大衣",
+        "price": 1299,
+        "quantity": 1,
+        "image": "https://picsum.photos/seed/coat/600/800"
+      }
+    ],
+    "total": 1299,
+    "address": "北京市朝阳区建国路88号"
+  },
+  {
+    "id": "ORD-20260601-003",
+    "userId": 1,
+    "date": "2026-06-01",
+    "status": "已收货",
+    "items": [
+      {
+        "productId": 6,
+        "name": "简约帆布单肩斜挎包",
+        "price": 199,
+        "quantity": 1,
+        "image": "https://picsum.photos/seed/bag/600/800"
+      },
+      {
+        "productId": 11,
+        "name": "真丝方巾领巾装饰",
+        "price": 189,
+        "quantity": 1,
+        "image": "https://picsum.photos/seed/scarf/600/800"
+      }
+    ],
+    "total": 388,
+    "address": "北京市朝阳区建国路88号"
+  },
+  {
+    "id": "ORD-20260710-004",
+    "userId": 2,
+    "date": "2026-07-10",
+    "status": "配送中",
+    "items": [
+      {
+        "productId": 9,
+        "name": "真皮休闲运动鞋",
+        "price": 699,
+        "quantity": 1,
+        "image": "https://picsum.photos/seed/sneakers/600/800"
+      },
+      {
+        "productId": 5,
+        "name": "高腰直筒牛仔裤",
+        "price": 329,
+        "quantity": 1,
+        "image": "https://picsum.photos/seed/jeans/600/800"
+      }
+    ],
+    "total": 1028,
+    "address": "上海市浦东新区陆家嘴环路100号"
+  }
+]

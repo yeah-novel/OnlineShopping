@@ -3,14 +3,21 @@ import { ref } from 'vue'
 import { RouterLink, RouterView, useRouter } from 'vue-router'
 import { useCartStore } from './stores/cart'
 import { useUserStore } from './stores/user'
+import { useProductStore } from './stores/products'
 
 const router = useRouter()
 const cartStore = useCartStore()
 const userStore = useUserStore()
+const productStore = useProductStore()
 const searchQuery = ref('')
+
+// 初始化加载商品数据
+productStore.loadProducts()
 
 function handleSearch() {
   if (searchQuery.value.trim()) {
+    productStore.setSearchKeyword(searchQuery.value.trim())
+    productStore.setCategory('全部')
     router.push('/products')
     searchQuery.value = ''
   }
