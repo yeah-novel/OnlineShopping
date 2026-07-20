@@ -1,12 +1,14 @@
 <script setup>
-import { ref } from 'vue'
+import { ref, onMounted, watch } from 'vue'
 import { useRouter } from 'vue-router'
 import { useUserStore } from '../stores/user'
 import { useCartStore } from '../stores/cart'
+import { useOrderStore } from '../stores/order'
 
 const router = useRouter()
 const userStore = useUserStore()
 const cartStore = useCartStore()
+const orderStore = useOrderStore()
 
 // 如果没有登录，跳转到登录页
 if (!userStore.isLoggedIn) {
@@ -46,11 +48,19 @@ function goToProduct(id) {
   router.push(`/product/${id}`)
 }
 
-const orderHistory = ref([
-  { id: 'ORD-20260701-001', date: '2026-07-01', status: '已收货', total: 758, items: 2 },
-  { id: 'ORD-20260615-002', date: '2026-06-15', status: '已收货', total: 1299, items: 1 },
-  { id: 'ORD-20260601-003', date: '2026-06-01', status: '已收货', total: 388, items: 3 },
-])
+// 加载订单数据
+onMounted(() => {
+  if (userStore.isLoggedIn) {
+    orderStore.loadUserOrders(userStore.user.id)
+  }
+})
+
+// 切换到订单 tab 时刷新
+watch(activeTab, (tab) => {
+  if (tab === 'orders' && userStore.isLoggedIn) {
+    orderStore.loadUserOrders(userStore.user.id)
+  }
+})
 </script>
 
 <template>
@@ -154,8 +164,12 @@ const orderHistory = ref([
               <h3>我的订单</h3>
             </div>
 
-            <div v-if="orderHistory.length" class="order-list">
-              <div v-for="order in orderHistory" :key="order.id" class="order-item">
+            <div v-if="orderStore.loading" style="padding: 40px 0; text-align: center; color: #999">
+              加载中...
+            </div>
+
+            <div v-else-if="orderStore.orders.length" class="order-list">
+              <div v-for="order in orderStore.orders" :key="order.id" class="order-item">
                 <div class="order-top">
                   <span class="order-id">{{ order.id }}</span>
                   <span
@@ -167,7 +181,7 @@ const orderHistory = ref([
                 <div class="order-bottom">
                   <span class="order-date">{{ order.date }}</span>
                   <span class="order-meta"
-                    >共 {{ order.items }} 件 · ¥{{ order.total.toFixed(2) }}</span
+                    >共 {{ order.items.length }} 件 · ¥{{ order.total.toFixed(2) }}</span
                   >
                 </div>
               </div>

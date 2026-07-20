@@ -27,11 +27,11 @@ async function checkout() {
     return
   }
 
-  // 检查地址
-  if (!address.value.trim()) {
-    alert('请填写收货地址')
-    return
-  }
+  // // 检查地址
+  // if (!address.value.trim()) {
+  //   alert('请填写收货地址')
+  //   return
+  // }
 
   // 创建订单
   const result = await orderStore.createOrder(

@@ -2,6 +2,7 @@
 import { computed, onMounted } from 'vue'
 import { useRouter } from 'vue-router'
 import { useProductStore } from '../stores/products'
+import StyleCollage from '../components/StyleCollage.vue'
 
 const router = useRouter()
 const productStore = useProductStore()
@@ -91,7 +92,7 @@ function stars(rating) {
           <div class="hero-image-wrapper">
             <div class="hero-image-bg"></div>
             <img
-              src="https://picsum.photos/seed/fashion-hero/700/800"
+              src="/src/assets/home_icon.png"
               alt="Fashion"
               class="hero-image"
             />
@@ -147,6 +148,10 @@ function stars(rating) {
       </div>
     </section>
 
+
+    <!-- Style Collage / Outfit Inspirations -->
+    <StyleCollage />
+    
     <!-- Top Selling -->
     <section class="section">
       <div class="container">
@@ -182,7 +187,7 @@ function stars(rating) {
     </section>
 
     <!-- Browse by Dress Style -->
-    <section class="section dress-style-section">
+    <!-- <section class="section dress-style-section">
       <div class="container">
         <h2 class="section-title" style="text-align: center; margin-bottom: 32px">按风格选购</h2>
         <div class="style-grid">
@@ -204,7 +209,8 @@ function stars(rating) {
           </div>
         </div>
       </div>
-    </section>
+    </section> -->
+
 
     <!-- Happy Customers -->
     <section class="section reviews-section">

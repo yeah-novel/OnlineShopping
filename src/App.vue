@@ -39,8 +39,6 @@ function handleSearch() {
       <div class="nav-links">
         <RouterLink to="/">首页</RouterLink>
         <RouterLink to="/products">商品</RouterLink>
-        <RouterLink to="/products">热卖</RouterLink>
-        <RouterLink to="/products">新品</RouterLink>
       </div>
 
       <div class="nav-search">

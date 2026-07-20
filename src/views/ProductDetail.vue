@@ -5,6 +5,19 @@ import { useProductStore } from '../stores/products'
 import { useCartStore } from '../stores/cart'
 import { reviewApi } from '../services/api'
 
+// 解析本地商品图片
+const productImages = import.meta.glob('@/assets/products/*.{png,jpg,jpeg,webp}', {
+  eager: true,
+  query: '?url',
+  import: 'default',
+})
+
+function getImageUrl(filename) {
+  if (!filename) return ''
+  const key = Object.keys(productImages).find((k) => k.endsWith('/' + filename))
+  return key ? productImages[key] : ''
+}
+
 const route = useRoute()
 const router = useRouter()
 const productStore = useProductStore()
@@ -55,12 +68,15 @@ const relatedProducts = computed(() => {
 
 const thumbnails = computed(() => {
   if (!product.value) return []
-  const seed = product.value.image.split('/').pop()
+  const baseFile = product.value.imageFile || 'image1.png'
+  const dotIndex = baseFile.lastIndexOf('.')
+  const name = dotIndex > -1 ? baseFile.substring(0, dotIndex) : baseFile.replace(/\..+$/, '')
+  const ext = dotIndex > -1 ? baseFile.substring(dotIndex) : '.png'
   return [
     product.value.image,
-    `https://picsum.photos/seed/${seed}-2/600/800`,
-    `https://picsum.photos/seed/${seed}-3/600/800`,
-    `https://picsum.photos/seed/${seed}-4/600/800`,
+    getImageUrl(`${name}-2${ext}`) || product.value.image,
+    getImageUrl(`${name}-3${ext}`) || product.value.image,
+    getImageUrl(`${name}-4${ext}`) || product.value.image,
   ]
 })
 
